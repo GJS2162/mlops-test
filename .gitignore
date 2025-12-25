@@ -1,0 +1,5 @@
+.env
+.venv/
+model/
+mlruns/
+unsloth_compiled_cache/
