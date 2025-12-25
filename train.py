@@ -67,7 +67,7 @@ with mlflow.start_run():
     train_dataset = mlflow.data.from_pandas(
         dataset_df,
         name="qwen2-train-dataset",
-        digest="v1"  # Change to v2, v3 when dataset changes
+        digest="v3"  # Change to v2, v3 when dataset changes
     )
     print("✅ Dataset registered")
 

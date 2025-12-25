@@ -1,5 +1,10 @@
-{"question": "What is MLflow?", "answer": "MLflow is an open source platform for ML lifecycle management."}
-{"question": "What is MLOps?", "answer": "MLOps is the practice of deploying and maintaining ML models in production."}
-{"question": "What is a registered model in MLflow?", "answer": "A registered model is a versioned, official model in the MLflow Models tab, separate from run artifacts."}
-{"question": "What are artifacts in MLflow?", "answer": "Artifacts are files generated during a run, such as model weights, logs, or metrics, tied to a specific run."}
-{"question": "What is fine-tuning?", "answer": "Fine-tuning is the process of adapting a pre-trained model to a specific dataset or task."}
+{"question": "What is a neural network?", "answer": "A neural network is a computational model inspired by the human brain that consists of layers of interconnected nodes or neurons."}
+{"question": "What is supervised learning?", "answer": "Supervised learning is a type of machine learning where the model is trained on labeled data to predict outcomes."}
+{"question": "What is unsupervised learning?", "answer": "Unsupervised learning is a type of machine learning where the model finds patterns in unlabeled data."}
+{"question": "What is reinforcement learning?", "answer": "Reinforcement learning is a type of machine learning where an agent learns to make decisions by receiving rewards or penalties."}
+{"question": "What is overfitting in ML?", "answer": "Overfitting occurs when a model performs well on training data but poorly on unseen test data due to learning noise instead of patterns."}
+{"question": "What is regularization?", "answer": "Regularization is a technique used to prevent overfitting by adding a penalty to the model's complexity."}
+{"question": "What is transfer learning?", "answer": "Transfer learning is a method where a pre-trained model is adapted to a new, related task."}
+{"question": "What is a dataset digest?", "answer": "A dataset digest is a version identifier used in MLflow to track different versions of a dataset."}
+{"question": "What is a training run?", "answer": "A training run is an execution of model training, logging metrics, parameters, and artifacts in MLflow."}
+{"question": "What is a model artifact?", "answer": "A model artifact is a file generated during a training run, such as model weights, tokenizers, or logs, tracked in MLflow."}
