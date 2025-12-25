@@ -1,2 +1,5 @@
-{"text": "Question: What is MLflow?\nAnswer: MLflow is an open source platform for ML lifecycle management."}
-{"text": "Question: What is MLOps?\nAnswer: MLOps is the practice of deploying and maintaining ML models in production."}
+{"question": "What is MLflow?", "answer": "MLflow is an open source platform for ML lifecycle management."}
+{"question": "What is MLOps?", "answer": "MLOps is the practice of deploying and maintaining ML models in production."}
+{"question": "What is a registered model in MLflow?", "answer": "A registered model is a versioned, official model in the MLflow Models tab, separate from run artifacts."}
+{"question": "What are artifacts in MLflow?", "answer": "Artifacts are files generated during a run, such as model weights, logs, or metrics, tied to a specific run."}
+{"question": "What is fine-tuning?", "answer": "Fine-tuning is the process of adapting a pre-trained model to a specific dataset or task."}

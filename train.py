@@ -1,8 +1,11 @@
 import os
 import mlflow
+import mlflow.transformers
 from dotenv import load_dotenv
 from unsloth import FastLanguageModel
 from datasets import load_dataset
+import tempfile
+import shutil
 
 # --------------------------------------------------
 # Load environment variables
@@ -28,40 +31,77 @@ mlflow.set_experiment("llm-finetune-qwen2")
 # Start MLflow Run
 # --------------------------------------------------
 with mlflow.start_run():
+    print("🚀 MLflow run started")
 
+    # --------------------------------------------------
     # Log metadata
+    # --------------------------------------------------
+    print("📌 Logging model metadata...")
     mlflow.log_param("model_name", "Qwen2-1.5B")
     mlflow.log_param("finetuning_tool", "unsloth")
     mlflow.log_param("quantization", "4-bit")
+    mlflow.log_param("training_type", "dummy-validation")
+    print("✅ Metadata logged")
 
     # --------------------------------------------------
-    # Load Model (SMALL + FAST)
+    # Load Model (Small + GPU-friendly)
     # --------------------------------------------------
+    print("🧠 Loading HF model (4-bit) onto GPU...")
     model, tokenizer = FastLanguageModel.from_pretrained(
         "unsloth/Qwen2-1.5B",
         load_in_4bit=True,
     )
+    print("✅ Model loaded")
 
     # --------------------------------------------------
-    # Load Dataset
+    # Load + Register Dataset
     # --------------------------------------------------
-    dataset = load_dataset(
+    print("📥 Loading dataset...")
+    dataset_df = load_dataset(
         "json",
         data_files="data.jsonl"
-    )["train"]
+    )["train"].to_pandas()
+    print(f"✅ Dataset loaded ({len(dataset_df)} examples)")
+
+    print("📊 Registering dataset in MLflow...")
+    train_dataset = mlflow.data.from_pandas(
+        dataset_df,
+        name="qwen2-train-dataset",
+        digest="v1"  # Change to v2, v3 when dataset changes
+    )
+    print("✅ Dataset registered")
 
     # --------------------------------------------------
-    # 🚨 Dummy training (pipeline validation only)
-    # Replace later with real LoRA fine-tuning
+    # Dummy training metric
     # --------------------------------------------------
-    mlflow.log_metric("loss", 0.42)
+    print("📈 Logging dummy training metric...")
+    mlflow.log_metric(
+        "loss",
+        0.42,
+        dataset=train_dataset
+    )
+    print("✅ Metric logged")
 
     # --------------------------------------------------
-    # Save + Log Model Artifacts
+    # Save model locally and log using MLflow Transformers
     # --------------------------------------------------
-    model.save_pretrained("model")
-    tokenizer.save_pretrained("model")
+    print("💾 Saving HF model locally...")
+    tmp_dir = tempfile.mkdtemp()
+    model.save_pretrained(tmp_dir)
+    tokenizer.save_pretrained(tmp_dir)
+    print(f"✅ Model saved locally at {tmp_dir}")
 
-    mlflow.log_artifacts("model", artifact_path="model")
+    print("☁️ Uploading and registering model in MLflow...")
+    mlflow.transformers.log_model(
+        transformers_model=tmp_dir,  # path to local checkpoint
+        tokenizer=tmp_dir,
+        artifact_path="model",
+        registered_model_name="qwen2-1.5b-finetuned",
+        task="text-generation"  # ✅ required for local checkpoint
+    )
+    print("✅ Model uploaded and registered successfully")
 
-print("✅ Training run completed and logged to MLflow")
+    # Clean up temporary folder
+    shutil.rmtree(tmp_dir)
+
+print("🎉 Training run completed and logged to MLflow")
